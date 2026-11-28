@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputPath>bin10\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <RootNamespace>HtmlToPdf</RootNamespace>
+    <AssemblyName>HtmlToPdf</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Version>1.6.0</Version>
+    <AssemblyVersion>1.6.0.0</AssemblyVersion>
+    <FileVersion>1.6.0.0</FileVersion>
+    <Authors>Rocco Caruso Production</Authors>
+    <Company>Rocco Caruso Production</Company>
+    <Product>HtmlToPdf</Product>
+    <Description>Libreria per la conversione HTML in PDF tramite Chromium (.NET 10)</Description>
+    <Copyright>Copyright © Rocco Caruso</Copyright>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn></NoWarn>
+    <WarningsAsErrors>true</WarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn></NoWarn>
+    <WarningsAsErrors>true</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="bin\**" />
+    <EmbeddedResource Remove="Lib10\**" />
+    <EmbeddedResource Remove="Lib\**" />
+    <None Remove="bin\**" />
+    <None Remove="Lib10\**" />
+    <None Remove="Lib\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Compila.bat" />
+    <None Remove="CompilaNet10.bat" />
+    <None Remove="HtmlToPdf.md" />
+    <None Remove="Pulisci.bat" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+	    <HintPath>Lib10\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="ChromiumManager.cs" Link="ChromiumManager.cs" />
+    <Compile Include="CdpConnection.cs" Link="CdpConnection.cs" />
+    <Compile Include="CdpSession.cs" Link="CdpSession.cs" />
+    <Compile Include="HtmlToPdf.cs" Link="HtmlToPdf.cs" />
+    <Compile Include="HtmlToPdfConverter.cs" Link="HtmlToPdfConverter.cs" />
+    <Compile Include="EncodingHelper.cs" Link="EncodingHelper.cs" />
+    <Compile Include="PdfOptions.cs" Link="PdfOptions.cs" />
+    <Compile Include="PaperFormat.cs" Link="PaperFormat.cs" />
+    <Compile Include="MarginOptions.cs" Link="MarginOptions.cs" />
+    <Compile Include="PageOrientation.cs" Link="PageOrientation.cs" />
+    <Compile Include="WaitUntilNavigation.cs" Link="WaitUntilNavigation.cs" />
+    <Compile Include="NavigationOptions.cs" Link="NavigationOptions.cs" />
+    <Compile Include="LifecycleWatcher.cs" Link="LifecycleWatcher.cs" />
+    <Compile Include="ProcessJob.cs" Link="ProcessJob.cs" />
+  </ItemGroup>
+
+</Project>

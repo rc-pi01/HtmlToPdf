@@ -1,0 +1,34 @@
+# Build outputs
+bin/
+bin10/
+obj/
+obj10/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.csproj.webinfo
+*.cache
+msbuild.log
+*.log
+
+# NuGet / Packages (keep Lib/ and Lib10/ tracked)
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# OS / Temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
